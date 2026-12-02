@@ -1,6 +1,6 @@
-#  TDX Arena challenges
-## - These are write-ups based on my experiences in the TDX Arena. The platform and its challenges have changed names several times, so some may appear under different names. The strategies for solving them may also have changed.
-Pig Rules
+
+### Pig Rules
+
 10/31/2025
 Executive Summary
 As a SOC analyst at the “Flying Piglet” post office, you receive intelligence that hacktivists around the globe are planning a hacking campaign against your country. To stay ahead, you must monitor incoming traffic, identify malicious activity, and configure Snort IDS rules to detect it without capturing legitimate traffic.
@@ -14,7 +14,8 @@ Methodology
 Tools and Technologies
 - tcpdump: Captures and analyzes network traffic.
 - Snort: Open-source intrusion detection and prevention system.
-Investigation Process
+
+## Investigation Process
 1. I first checked for active connections with netscan, but didn’t find anything suspicious. I then used tcpdump to monitor traffic, filtering out ports associated with legitimate services that weren’t relevant to the investigation, such as SSH (22), HTTPS (443), RDP (3389), HTTP (80), and MySQL/MariaDB (3306), which may be used by the lab. Port 8443 can also be excluded if it’s used for alternative HTTPS traffic.
 ![res](../img/opigrules1.png)
 
