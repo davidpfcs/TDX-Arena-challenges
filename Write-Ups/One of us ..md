@@ -40,7 +40,7 @@ The file may have been created by the original malware as a persistence mechanis
 ### 1. Review the files
 
 I first inspected the directory and counted the files. There were 272, so scanning each file manually through the website would take too long.
-![Photo.jpeg](./img/oneofus1.jpeg)
+![Photo.jpeg](./img/oneofus1.png)
 
 ### 2. Authenticate with the API
 
