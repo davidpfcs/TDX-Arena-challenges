@@ -48,24 +48,28 @@ To submit files through the API, I first needed an authentication token. I used 
 
 ```bash
 curl -k -X POST "https://clamav-ui.com/api/auth"
+```
 
 ![Photo](../img/oneofus2.png)
 The API returned a token that could be used in later requests.
 
-3. Test a scan request
+### 3. Test a scan request
 With the token, I tested the scan endpoint using one file:
 The request returned a scan result, confirming that the API could be used to submit files.
 ![Photo](../img/oneofus3.png)
 
-4. Automate the scans
+### 4. Automate the scans
 Scanning all 272 files one by one would be inefficient, so I used a shell loop to submit each file and append the results to a text file:
+
 for f in *; do
   curl -k -X POST "https://clamav-ui.com/api/v1/scan" \
     -H "Authorization: JWT <TOKEN>" \
     -F "file=@$f" >> "$HOME/Desktop/results.txt"
   printf '\n' >> "$HOME/Desktop/results.txt"
 done
+
 ![Photo](../img/oneofus4.png)
+
 grep -i "infected" "$HOME/Desktop/results.txt"
 ![Photo](../img/oneofus5.png)
 The result identified Fileetc.exe as infected. I recorded its MD5 hash to complete the challenge.
