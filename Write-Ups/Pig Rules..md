@@ -34,3 +34,5 @@ If the rule is incorrect, Snort will report an error that can help you troublesh
 sudo snort -c /etc/snort/snort.conf
 The alert should appear in the Sensors tab along with the flag. Sometimes it doesn’t show up; in that case, I had to delete the event and send it again.
 ![res](../img/pigrules5.png)
+Keep in mind that TDX sometimes offers multiple ways to solve the same challenge. If you find another interesting way to solve it, reach out to me! 😄
+
