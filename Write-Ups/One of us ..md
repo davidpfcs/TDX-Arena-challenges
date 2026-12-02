@@ -72,7 +72,7 @@ done
 
 grep -i "infected" "$HOME/Desktop/results.txt"
 ![Photo](../img/oneofus5.png)
-The result identified Fileetc.exe as infected. I recorded its MD5 hash to complete the challenge.
+The result identified File176.exe as infected. I recorded its MD5 hash to complete the challenge.
 
 Keep in mind that TDX sometimes offers multiple ways to solve the same challenge. You can try Python scripts or other approaches too—this is what worked for me.
 
