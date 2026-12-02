@@ -55,10 +55,12 @@ The extracted `Secrets.txt` file contained Jules’s notes. It provided the info
 ### 1. Inspect the provided files
 
 The challenge included `Emperor.vmem` and `gift.7z`. The archive was password-protected, so I first needed to find its password.
+![res](../img/im1.png)
 
 ### 2. Examine the memory dump
 
 I used Volatility to inspect the memory dump and identify possible Windows profiles. I also searched the extracted memory data for passwords and hashes, but did not find a useful password that way.
+![res](../img/im2.png)
 
 ### 3. Search the memory dump for clues
 
@@ -67,11 +69,17 @@ I used `strings` to extract readable text from the memory dump, then searched th
 strings Emperor.vmem | grep -Ei 'password|7z|gift|Jules' > output.txt
 
 Searching output.txt revealed a possible password. I tried it on gift.7z, and it successfully unlocked the archive.
+![res](../img/im3.png)
 
 ### 4. Inspect the suspicious DOCX file
-The extracted file, suspicious.docx, looked empty when opened in a word processor. Since DOCX files are ZIP archives containing XML and other document files, I inspected its contents as an archive.
+Unfortunately, unlocking the archive was not the end of the investigation. When I opened `suspicious.docx`, it only said, “I am empty!” I was sure there was still a clue, but after spending a long time inspecting the file, I could not find anything useful at first.
+
+Then I reconsidered the file itself. The initial file did not need to be a `.7z` archive to contain a DOCX document. Since `.docx` files are ZIP archives containing folders, XML files, and other content used to represent text, images, and document formatting, I changed the file extension and opened it as an archive.
+
+After extracting its contents, I found a file called `Secrets.txt`. It contained Jules’s secrets of success. I used `md5sum` on that file to calculate the MD5 hash, which was the flag I needed.
 
 I extracted the DOCX contents and found Secrets.txt, which contained Jules’s notes.
+![res](../img/im4.png)
 
 ### 5. Calculate the MD5 flag
 I calculated the MD5 hash of Secrets.txt: md5sum Secrets.txt The resulting hash was the flag for the challenge.
